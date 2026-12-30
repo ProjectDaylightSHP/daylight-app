@@ -1,0 +1,18 @@
+{
+  "name": "Daylight \u2013 Personal Planner",
+  "short_name": "Daylight",
+  "description": "A private, offline-first personal task planner.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fb",
+  "theme_color": "#6268d8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

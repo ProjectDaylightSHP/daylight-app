@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="A private, offline-first personal task planner.">
+  <title>Daylight</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Daylight home"><span class="brand-mark">✦</span><span>daylight</span></a>
+    <div class="top-actions">
+      <button id="themeButton" class="icon-button" type="button" aria-label="Change appearance" title="Change appearance">◐</button>
+      <button id="backupButton" class="icon-button" type="button" title="Backup and restore" aria-label="Backup and restore">⇅</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="todayLabel">YOUR PLANNER</p>
+        <h1 id="greeting">Make space for what matters.</h1>
+        <p class="muted">A little progress, one day at a time.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-copy"><span>Today's progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="view-switcher" aria-label="Task view">
+      <button class="view-button active" data-view="day" type="button">Daily</button>
+      <button class="view-button" data-view="week" type="button">Weekly</button>
+      <button class="view-button" data-view="month" type="button">Monthly</button>
+    </section>
+
+    <section class="date-navigation">
+      <button id="previousPeriod" class="icon-button" type="button" aria-label="Previous period">‹</button>
+      <h2 id="periodTitle">Today</h2>
+      <button id="nextPeriod" class="icon-button" type="button" aria-label="Next period">›</button>
+      <button id="todayButton" class="today-button" type="button">Today</button>
+    </section>
+
+    <section class="content-grid">
+      <div class="task-column">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR LIST</p><h2 id="listHeading">Tasks for today</h2></div>
+          <span class="count-pill" id="taskCount">0 tasks</span>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✧</div>
+          <h3>A fresh start</h3>
+          <p>No tasks planned for this period. Add one when you're ready.</p>
+        </div>
+      </div>
+
+      <aside class="add-card">
+        <p class="eyebrow">MAKE A PLAN</p>
+        <h2>Add a task</h2>
+        <form id="taskForm">
+          <label for="taskTitle">Task name</label>
+          <input id="taskTitle" name="title" maxlength="100" placeholder="e.g. Go for a walk" required>
+          <label for="taskCategory">Category</label>
+          <input id="taskCategory" name="category" maxlength="40" placeholder="e.g. Personal, Work">
+          <label for="taskDate">First due date</label>
+          <input id="taskDate" name="date" type="date" required>
+          <label for="taskRecurrence">Repeat</label>
+          <select id="taskRecurrence" name="recurrence">
+            <option value="none">Does not repeat</option>
+            <option value="daily">Every day</option>
+            <option value="weekdays">Weekdays (Mon–Fri)</option>
+            <option value="weekly">Every week (same weekday)</option>
+            <option value="custom">Selected weekdays</option>
+            <option value="monthly">Every month</option>
+          </select>
+          <div id="weekdayOptions" class="weekday-options hidden">
+            <span class="field-label">Repeat on</span>
+            <div class="weekday-checks">
+              <label><input type="checkbox" value="1"> M</label>
+              <label><input type="checkbox" value="2"> T</label>
+              <label><input type="checkbox" value="3"> W</label>
+              <label><input type="checkbox" value="4"> T</label>
+              <label><input type="checkbox" value="5"> F</label>
+              <label><input type="checkbox" value="6"> S</label>
+              <label><input type="checkbox" value="0"> S</label>
+            </div>
+          </div>
+          <label for="taskNotes">Notes <span class="optional">optional</span></label>
+          <textarea id="taskNotes" name="notes" rows="2" maxlength="500" placeholder="Anything to remember?"></textarea>
+          <div class="subtask-entry">
+            <label for="subtaskInput">Subtasks <span class="optional">optional</span></label>
+            <div class="inline-entry"><input id="subtaskInput" placeholder="Add a step"><button id="addSubtaskButton" type="button" class="small-button">Add</button></div>
+            <ul id="draftSubtasks" class="draft-subtasks"></ul>
+          </div>
+          <button class="primary-button" type="submit">＋ Add task</button>
+        </form>
+      </aside>
+    </section>
+
+    <footer><span>Made for your own little corner of the day.</span><span id="offlineStatus">Checking offline status…</span></footer>
+  </main>
+
+  <dialog id="backupDialog" class="modal">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <p class="eyebrow">YOUR DATA</p><h2>Backup & restore</h2>
+    <p class="muted">Your tasks are stored in this browser on this iPhone. Export a backup file somewhere safe. It is not sent to GitHub.</p>
+    <button id="exportButton" class="primary-button" type="button">Export backup</button>
+    <label class="restore-label" for="importFile">Restore from a backup file</label>
+    <input id="importFile" type="file" accept="application/json,.json">
+    <p class="small-muted">Restoring replaces the current Daylight data with the backup contents.</p>
+    <form method="dialog"><button class="secondary-button">Close</button></form>
+  </dialog>
+
+  <dialog id="editDialog" class="modal">
+    <form id="editForm">
+      <button class="modal-close" type="button" id="closeEdit" aria-label="Close">×</button>
+      <p class="eyebrow">TASK DETAILS</p><h2>Edit task</h2>
+      <input type="hidden" id="editId">
+      <label for="editTitle">Task name</label><input id="editTitle" required maxlength="100">
+      <label for="editCategory">Category</label><input id="editCategory" maxlength="40">
+      <label for="editDate">Due date</label><input id="editDate" type="date" required>
+      <label for="editNotes">Notes</label><textarea id="editNotes" rows="3" maxlength="500"></textarea>
+      <button class="primary-button" type="submit">Save changes</button>
+      <button class="danger-button" id="deleteTaskButton" type="button">Delete task</button>
+    </form>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
