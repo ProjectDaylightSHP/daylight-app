@@ -1,28 +1,27 @@
-# Daylight
+# Daylight 2.0
 
-A private, offline-first task planner designed for a personal iPhone Home Screen installation.
+A lockin-inspired personal growth dashboard with a dark, focused interface.
 
-## Included
-- Daily, weekly and monthly task views
-- One-off, daily, weekday, weekly, monthly and selected-weekday recurrence
-- Subtasks with per-occurrence completion
-- Light and dark theme
-- Local IndexedDB task storage
-- JSON backup and restore
-- Service-worker offline cache
+## Features
+- Daily, weekday and weekly habits, completion tracking, streaks and XP
+- Goals with milestones and progress
+- Focus timer with saved sessions
+- Daily journal with mood, wins, thoughts and gratitude
+- Statistics, activity map and XP breakdown
+- Light/dark theme
+- Local-first storage using IndexedDB
+- JSON export and restore
+- Installable PWA with an offline cache
 
 ## Publish with GitHub Pages
-1. Upload all files in this folder to the root of the `daylight-app` repository.
+1. Upload **all files in this folder** to the root of your `daylight-app` repository.
 2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then Save.
-5. Wait for GitHub Pages to publish, then open the displayed HTTPS URL in Safari on your iPhone.
-6. In Safari, use **Share → Add to Home Screen**. Enable **Open as Web App** if offered.
-7. Open Daylight once while online and wait for it to load fully. Then test with Airplane Mode enabled.
+3. Set **Deploy from a branch**, branch **main**, folder **/(root)**, then Save.
+4. Wait for the Pages workflow to finish. Open the published URL.
+5. On iPhone, open the URL in Safari → Share → Add to Home Screen.
 
-## Privacy notes
-Task content is stored in the browser's local IndexedDB database. This project contains no analytics, advertising, API keys, account credentials or app-specific data upload code. The service worker only caches same-origin app files.
+## Data and privacy
+Your app data is stored in this browser on this device. It is not synced between devices and is not uploaded to GitHub. Export a JSON backup regularly. Browser storage is not encrypted by this app and may be removed if website data is cleared.
 
-The hosted site provider will still process normal web request metadata such as IP addresses when the site is visited. Public repository source is visible to everyone. Browser-local storage is not encrypted by this app, and iOS may manage or evict website storage. Export backups regularly and protect the iPhone with a passcode.
-
-The optional Google Fonts import in `styles.css` contacts Google to load fonts. For a no-third-party-request setup, remove the first `@import` line; the app will use system fonts instead. Recommended for privacy: remove that line before publishing.
+## Note
+This is an original Daylight implementation using common productivity-dashboard patterns. It is not affiliated with or a copy of the TryLockin app.

@@ -1,12 +1,12 @@
 {
-  "name": "Daylight \u2013 Personal Planner",
+  "name": "Daylight 2.0",
   "short_name": "Daylight",
-  "description": "A private, offline-first personal task planner.",
+  "description": "Your personal growth dashboard.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6fb",
-  "theme_color": "#6268d8",
+  "background_color": "#111116",
+  "theme_color": "#111116",
   "icons": [
     {
       "src": "./icon.svg",

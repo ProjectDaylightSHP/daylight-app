@@ -1,135 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f6fb">
-  <meta name="description" content="A private, offline-first personal task planner.">
-  <title>Daylight</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111116"><meta name="description" content="Daylight 2.0 — your personal growth dashboard.">
+<title>Daylight 2.0</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Daylight home"><span class="brand-mark">✦</span><span>daylight</span></a>
-    <div class="top-actions">
-      <button id="themeButton" class="icon-button" type="button" aria-label="Change appearance" title="Change appearance">◐</button>
-      <button id="backupButton" class="icon-button" type="button" title="Backup and restore" aria-label="Backup and restore">⇅</button>
-    </div>
-  </header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="logo">D</span> daylight<span class="dot">.</span></a>
+  <div class="profile"><div class="avatar">H</div><div><b>My journey</b><small id="sideLevel">Level 1 · Beginner</small></div></div>
+  <nav>
+    <button class="nav active" data-page="home">▦ <span>Overview</span></button>
+    <button class="nav" data-page="habits">◉ <span>Habits</span></button>
+    <button class="nav" data-page="goals">◎ <span>Goals</span></button>
+    <button class="nav" data-page="focus">◷ <span>Focus</span></button>
+    <button class="nav" data-page="journal">▤ <span>Journal</span></button>
+    <button class="nav" data-page="stats">▥ <span>Statistics</span></button>
+  </nav>
+  <div class="sidebar-foot"><div class="privacy"><i></i> Saved locally on this device</div><button class="nav" data-page="settings">⚙ <span>Backup & settings</span></button></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu" id="menu">☰</button><span id="todayDate"></span><div><button class="icon-btn" id="theme">☼</button><button class="icon-btn" data-page="settings">⚙</button></div></header>
+<section class="page active" id="page-home">
+  <div class="heading"><div><p class="eyebrow">YOUR PERSONAL DASHBOARD</p><h1>Make today <em>count.</em></h1><p class="muted">Small steps. Serious progress.</p></div><span class="date-pill" id="longDate"></span></div>
+  <div class="level panel"><div class="level-line"><div class="level-symbol">✦</div><div><small class="eyebrow">YOUR LEVEL</small><h2 id="levelText">Level 1 <small>Beginner</small></h2></div><b id="xpText">0 XP</b></div><div class="bar"><i id="xpBar"></i></div><div class="between muted tiny"><span id="rankText">Beginner</span><span id="nextXP">100 XP to next level</span></div></div>
+  <div class="metrics">
+    <article class="panel metric"><small>HABITS TODAY</small><strong id="mHabits">0/0</strong><span>Build consistency</span></article>
+    <article class="panel metric"><small>BEST CURRENT STREAK</small><strong id="mStreak">0 days</strong><span>Keep the chain going</span></article>
+    <article class="panel metric"><small>ACTIVE GOALS</small><strong id="mGoals">0</strong><span>One step at a time</span></article>
+    <article class="panel metric"><small>FOCUS THIS WEEK</small><strong id="mFocus">0m</strong><span>Time well spent</span></article>
+  </div>
+  <div class="columns">
+    <article class="panel"><div class="panel-title"><div><p class="eyebrow">SHOW UP FOR YOURSELF</p><h2>Today's habits</h2></div><button class="link" data-page="habits">View all →</button></div><div id="homeHabits"></div></article>
+    <article class="panel"><div class="panel-title"><div><p class="eyebrow">KEEP MOVING FORWARD</p><h2>Goal progress</h2></div><button class="link" data-page="goals">View all →</button></div><div id="homeGoals"></div></article>
+  </div>
+  <div class="panel quote"><b>“</b><div><strong id="quoteText">You don't have to be extreme, just consistent.</strong><small>YOUR DAILY REMINDER</small></div><button class="icon-btn" id="newQuote">↻</button></div>
+</section>
 
-  <main class="shell">
-    <section class="welcome">
-      <div>
-        <p class="eyebrow" id="todayLabel">YOUR PLANNER</p>
-        <h1 id="greeting">Make space for what matters.</h1>
-        <p class="muted">A little progress, one day at a time.</p>
-      </div>
-      <div class="progress-card">
-        <div class="progress-copy"><span>Today's progress</span><strong id="progressText">0%</strong></div>
-        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
-      </div>
-    </section>
+<section class="page" id="page-habits">
+  <div class="heading"><div><p class="eyebrow">CONSISTENCY BUILDS CHARACTER</p><h1>Your habits</h1><p class="muted">Small actions, repeated daily, create remarkable change.</p></div><button class="primary" id="newHabit">＋ New habit</button></div>
+  <div class="panel completion"><div><small class="eyebrow">TODAY'S COMPLETION</small><strong id="completionPct">0%</strong></div><div class="bar"><i id="completionBar"></i></div><span class="muted tiny" id="completionCount">0 of 0</span></div>
+  <div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="daily">Daily</button><button class="filter" data-filter="weekdays">Weekdays</button><button class="filter" data-filter="weekly">Weekly</button></div><div id="habitList" class="stack"></div>
+</section>
 
-    <section class="view-switcher" aria-label="Task view">
-      <button class="view-button active" data-view="day" type="button">Daily</button>
-      <button class="view-button" data-view="week" type="button">Weekly</button>
-      <button class="view-button" data-view="month" type="button">Monthly</button>
-    </section>
+<section class="page" id="page-goals">
+  <div class="heading"><div><p class="eyebrow">TURN INTENTIONS INTO ACTION</p><h1>Your goals</h1><p class="muted">Give your ambition a direction and a next step.</p></div><button class="primary" id="newGoal">＋ New goal</button></div>
+  <div class="metrics three"><article class="panel metric"><small>ACTIVE GOALS</small><strong id="activeGoals">0</strong></article><article class="panel metric"><small>MILESTONES DONE</small><strong id="milestonesDone">0</strong></article><article class="panel metric"><small>GOALS COMPLETED</small><strong id="goalsDone">0</strong></article></div>
+  <div id="goalList" class="stack"></div>
+</section>
 
-    <section class="date-navigation">
-      <button id="previousPeriod" class="icon-button" type="button" aria-label="Previous period">‹</button>
-      <h2 id="periodTitle">Today</h2>
-      <button id="nextPeriod" class="icon-button" type="button" aria-label="Next period">›</button>
-      <button id="todayButton" class="today-button" type="button">Today</button>
-    </section>
+<section class="page" id="page-focus">
+  <div class="heading"><div><p class="eyebrow">PROTECT YOUR ATTENTION</p><h1>Focus mode</h1><p class="muted">One thing at a time. Give it your full attention.</p></div></div>
+  <div class="focus-wrap"><div class="panel focus-card"><div class="tabs"><button class="focus-mode active" data-min="25">Focus</button><button class="focus-mode" data-min="5">Short break</button><button class="focus-mode" data-min="15">Long break</button></div><div class="timer"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="106" class="track"/><circle cx="120" cy="120" r="106" id="timerRing" class="ring"/></svg><div><strong id="timer">25:00</strong><small id="timerLabel">READY WHEN YOU ARE</small></div></div><input id="focusTask" placeholder="What are you focusing on?"><div class="timer-actions"><button class="secondary" id="resetTimer">Reset</button><button class="primary" id="startTimer">Start focus</button></div><p class="muted tiny">Completed sessions are saved locally.</p></div></div>
+  <article class="panel"><div class="panel-title"><h2>Recent sessions</h2><span class="muted tiny" id="focusTotal">0 minutes total</span></div><div id="sessions"></div></article>
+</section>
 
-    <section class="content-grid">
-      <div class="task-column">
-        <div class="section-heading">
-          <div><p class="eyebrow">YOUR LIST</p><h2 id="listHeading">Tasks for today</h2></div>
-          <span class="count-pill" id="taskCount">0 tasks</span>
-        </div>
-        <div id="taskList" class="task-list"></div>
-        <div id="emptyState" class="empty-state">
-          <div class="empty-icon">✧</div>
-          <h3>A fresh start</h3>
-          <p>No tasks planned for this period. Add one when you're ready.</p>
-        </div>
-      </div>
+<section class="page" id="page-journal">
+  <div class="heading"><div><p class="eyebrow">MAKE TIME TO REFLECT</p><h1>Your journal</h1><p class="muted">A few honest words can bring clarity to your day.</p></div></div>
+  <div class="columns journal-columns"><article class="panel"><div class="panel-title"><h2>Today's reflection</h2><span class="date-pill" id="journalDate"></span></div><label>How are you feeling?</label><div class="moods" id="moods"><button data-mood="Great">😁<small>Great</small></button><button data-mood="Good">🙂<small>Good</small></button><button data-mood="Okay">😐<small>Okay</small></button><button data-mood="Low">😕<small>Low</small></button><button data-mood="Rough">😔<small>Rough</small></button></div><label for="wins">What went well today?</label><textarea id="wins" rows="3" placeholder="Celebrate even the little wins…"></textarea><label for="thoughts">What's on your mind?</label><textarea id="thoughts" rows="5" placeholder="Write freely. This space is yours…"></textarea><label for="gratitude">What are you grateful for?</label><textarea id="gratitude" rows="2" placeholder="One thing I'm grateful for…"></textarea><button class="primary full" id="saveJournal">Save reflection</button><p class="success" id="journalStatus"></p></article><article class="panel"><h2>Past entries</h2><div id="journalHistory"></div></article></div>
+</section>
 
-      <aside class="add-card">
-        <p class="eyebrow">MAKE A PLAN</p>
-        <h2>Add a task</h2>
-        <form id="taskForm">
-          <label for="taskTitle">Task name</label>
-          <input id="taskTitle" name="title" maxlength="100" placeholder="e.g. Go for a walk" required>
-          <label for="taskCategory">Category</label>
-          <input id="taskCategory" name="category" maxlength="40" placeholder="e.g. Personal, Work">
-          <label for="taskDate">First due date</label>
-          <input id="taskDate" name="date" type="date" required>
-          <label for="taskRecurrence">Repeat</label>
-          <select id="taskRecurrence" name="recurrence">
-            <option value="none">Does not repeat</option>
-            <option value="daily">Every day</option>
-            <option value="weekdays">Weekdays (Mon–Fri)</option>
-            <option value="weekly">Every week (same weekday)</option>
-            <option value="custom">Selected weekdays</option>
-            <option value="monthly">Every month</option>
-          </select>
-          <div id="weekdayOptions" class="weekday-options hidden">
-            <span class="field-label">Repeat on</span>
-            <div class="weekday-checks">
-              <label><input type="checkbox" value="1"> M</label>
-              <label><input type="checkbox" value="2"> T</label>
-              <label><input type="checkbox" value="3"> W</label>
-              <label><input type="checkbox" value="4"> T</label>
-              <label><input type="checkbox" value="5"> F</label>
-              <label><input type="checkbox" value="6"> S</label>
-              <label><input type="checkbox" value="0"> S</label>
-            </div>
-          </div>
-          <label for="taskNotes">Notes <span class="optional">optional</span></label>
-          <textarea id="taskNotes" name="notes" rows="2" maxlength="500" placeholder="Anything to remember?"></textarea>
-          <div class="subtask-entry">
-            <label for="subtaskInput">Subtasks <span class="optional">optional</span></label>
-            <div class="inline-entry"><input id="subtaskInput" placeholder="Add a step"><button id="addSubtaskButton" type="button" class="small-button">Add</button></div>
-            <ul id="draftSubtasks" class="draft-subtasks"></ul>
-          </div>
-          <button class="primary-button" type="submit">＋ Add task</button>
-        </form>
-      </aside>
-    </section>
+<section class="page" id="page-stats">
+  <div class="heading"><div><p class="eyebrow">PROGRESS YOU CAN SEE</p><h1>Your statistics</h1><p class="muted">Look at how far you've come, not just how far you have to go.</p></div></div>
+  <div class="metrics"><article class="panel metric"><small>TOTAL XP</small><strong id="sXP">0</strong></article><article class="panel metric"><small>HABIT COMPLETIONS</small><strong id="sHabits">0</strong></article><article class="panel metric"><small>BEST STREAK</small><strong id="sStreak">0 days</strong></article><article class="panel metric"><small>JOURNAL ENTRIES</small><strong id="sJournal">0</strong></article></div>
+  <article class="panel"><div class="panel-title"><h2>Activity map</h2><small class="muted">LAST 16 WEEKS</small></div><div id="heatmap" class="heatmap"></div><div class="legend">Less <i></i><i></i><i></i><i></i> More</div></article>
+  <div class="columns stats-columns"><article class="panel"><h2>Habit consistency</h2><div id="habitStats"></div></article><article class="panel"><h2>XP earned</h2><div id="xpStats"></div></article></div>
+</section>
 
-    <footer><span>Made for your own little corner of the day.</span><span id="offlineStatus">Checking offline status…</span></footer>
-  </main>
+<section class="page" id="page-settings">
+  <div class="heading"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h1>Backup & settings</h1><p class="muted">Your Daylight data is stored in this browser on this device.</p></div></div>
+  <article class="panel settings-panel"><h2>Local data</h2><p class="muted">Daylight does not send your habits, goals, journal or focus sessions to a server. Browser storage is not encrypted by this app and may be removed if you clear website data. Export backups regularly.</p><button class="primary" id="export">Export backup (.json)</button><label class="file-button">Restore backup<input id="import" type="file" accept="application/json,.json"></label><hr><h2>Danger zone</h2><button class="danger" id="clear">Delete all Daylight data</button></article>
+</section>
+<footer>DAYLIGHT 2.0 · YOUR JOURNEY, YOUR PACE <span>● Saved locally on this device</span></footer>
+</main></div>
 
-  <dialog id="backupDialog" class="modal">
-    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
-    <p class="eyebrow">YOUR DATA</p><h2>Backup & restore</h2>
-    <p class="muted">Your tasks are stored in this browser on this iPhone. Export a backup file somewhere safe. It is not sent to GitHub.</p>
-    <button id="exportButton" class="primary-button" type="button">Export backup</button>
-    <label class="restore-label" for="importFile">Restore from a backup file</label>
-    <input id="importFile" type="file" accept="application/json,.json">
-    <p class="small-muted">Restoring replaces the current Daylight data with the backup contents.</p>
-    <form method="dialog"><button class="secondary-button">Close</button></form>
-  </dialog>
-
-  <dialog id="editDialog" class="modal">
-    <form id="editForm">
-      <button class="modal-close" type="button" id="closeEdit" aria-label="Close">×</button>
-      <p class="eyebrow">TASK DETAILS</p><h2>Edit task</h2>
-      <input type="hidden" id="editId">
-      <label for="editTitle">Task name</label><input id="editTitle" required maxlength="100">
-      <label for="editCategory">Category</label><input id="editCategory" maxlength="40">
-      <label for="editDate">Due date</label><input id="editDate" type="date" required>
-      <label for="editNotes">Notes</label><textarea id="editNotes" rows="3" maxlength="500"></textarea>
-      <button class="primary-button" type="submit">Save changes</button>
-      <button class="danger-button" id="deleteTaskButton" type="button">Delete task</button>
-    </form>
-  </dialog>
-
-  <script src="./app.js" defer></script>
-</body>
-</html>
+<dialog id="habitDialog" class="modal"><form id="habitForm"><button type="button" class="close" data-close="habitDialog">×</button><p class="eyebrow">BUILD A ROUTINE</p><h2 id="habitModalTitle">Create a habit</h2><input type="hidden" id="habitId"><label>Habit name</label><input id="habitName" required maxlength="70" placeholder="e.g. Read for 20 minutes"><label>Category</label><select id="habitCategory"><option>Health</option><option>Fitness</option><option>Mindset</option><option>Productivity</option><option>Personal</option><option>Learning</option></select><label>Schedule</label><select id="habitSchedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select><label>XP per completion</label><input id="habitXP" type="number" min="1" max="100" value="15"><label>Why does this matter? <small>Optional</small></label><textarea id="habitNote" rows="2"></textarea><button class="primary full" type="submit">Save habit</button></form></dialog>
+<dialog id="goalDialog" class="modal"><form id="goalForm"><button type="button" class="close" data-close="goalDialog">×</button><p class="eyebrow">SET YOUR DIRECTION</p><h2 id="goalModalTitle">Create a goal</h2><input type="hidden" id="goalId"><label>Goal</label><input id="goalName" required maxlength="100" placeholder="e.g. Run a 10K"><label>Category</label><select id="goalCategory"><option>Personal</option><option>Health</option><option>Fitness</option><option>Learning</option><option>Career</option><option>Finance</option></select><label>Target date</label><input id="goalDeadline" type="date"><label>Milestones <small>One per line</small></label><textarea id="goalMilestones" rows="4" placeholder="Research a plan&#10;Complete first milestone"></textarea><button class="primary full" type="submit">Save goal</button></form></dialog>
+<script src="./app.js" defer></script>
+</body></html>
