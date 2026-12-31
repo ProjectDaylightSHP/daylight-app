@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111116"><meta name="description" content="Daylight 2.2 — your personal growth dashboard.">
-<title>Daylight 2.2</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<meta name="theme-color" content="#111116"><meta name="description" content="Daylight 2.2.4 — your personal growth dashboard.">
+<title>Daylight 2.2.4</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -68,7 +68,7 @@
   <div class="heading"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h1>Backup & settings</h1><p class="muted">Your Daylight data is stored in this browser on this device.</p></div></div>
   <article class="panel settings-panel"><h2>Personalise your background</h2><p class="muted">Choose a photo or artwork to use as your app background. It stays on this device.</p><label class="file-button">Choose background image<input id="backgroundUpload" type="file" accept="image/*"></label><button class="secondary" id="clearBackground" type="button">Remove background</button><hr><h2>Local data</h2><p class="muted">Daylight does not send your habits, goals, journal or focus sessions to a server. Browser storage is not encrypted by this app and may be removed if you clear website data. Export backups regularly.</p><button class="primary" id="export">Export backup (.json)</button><label class="file-button">Restore backup<input id="import" type="file" accept="application/json,.json"></label><hr><h2>Danger zone</h2><button class="danger" id="clear">Delete all Daylight data</button></article>
 </section>
-<footer>DAYLIGHT 2.0 · YOUR JOURNEY, YOUR PACE <span>● Saved locally on this device</span></footer>
+<footer>DAYLIGHT 2.2.4 · YOUR JOURNEY, YOUR PACE <span>● Saved locally on this device</span></footer>
 </main></div>
 
 <dialog id="habitDialog" class="modal"><form id="habitForm"><button type="button" class="close" data-close="habitDialog">×</button><p class="eyebrow">BUILD A ROUTINE</p><h2 id="habitModalTitle">Create a habit</h2><input type="hidden" id="habitId"><label>Habit name</label><input id="habitName" required maxlength="70" placeholder="e.g. Read for 20 minutes"><label>Category</label><select id="habitCategory"><option>Health</option><option>Fitness</option><option>Mindset</option><option>Productivity</option><option>Personal</option><option>Learning</option></select><label>Schedule</label><select id="habitSchedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select><label>Reminder time <small>Optional · your iPhone local time</small></label><input id="habitTime" type="time"><p class="muted tiny">Reminder alerts can appear while Daylight is open. iOS does not reliably allow this website to schedule an offline alert while the app is closed.</p><label>XP per completion</label><input id="habitXP" type="number" min="1" max="100" value="15"><label>Why does this matter? <small>Optional</small></label><textarea id="habitNote" rows="2"></textarea><button class="primary full" type="submit">Save habit</button></form></dialog>
