@@ -24,4 +24,4 @@ A lockin-inspired personal growth dashboard with a dark, focused interface.
 Your app data is stored in this browser on this device. It is not synced between devices and is not uploaded to GitHub. Export a JSON backup regularly. Browser storage is not encrypted by this app and may be removed if website data is cleared.
 
 ## Note
-This is an original Daylight implementation using common productivity-dashboard patterns.
+This is an original Daylight implementation using common productivity-dashboard patterns. It is not affiliated with or a copy of the TryLockin app.
