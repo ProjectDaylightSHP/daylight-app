@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111116"><meta name="description" content="Daylight 2.0 — your personal growth dashboard.">
-<title>Daylight 2.0</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
+<meta name="theme-color" content="#111116"><meta name="description" content="Daylight 2.2 — your personal growth dashboard.">
+<title>Daylight 2.2</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
     <button class="nav active" data-page="home">▦ <span>Overview</span></button>
     <button class="nav" data-page="habits">◉ <span>Habits</span></button>
     <button class="nav" data-page="goals">◎ <span>Goals</span></button>
-    <button class="nav" data-page="focus">◷ <span>Focus</span></button>
+    
     <button class="nav" data-page="journal">▤ <span>Journal</span></button>
     <button class="nav" data-page="stats">▥ <span>Statistics</span></button>
   </nav>
@@ -31,7 +31,7 @@
     <article class="panel metric"><small>HABITS TODAY</small><strong id="mHabits">0/0</strong><span>Build consistency</span></article>
     <article class="panel metric"><small>BEST CURRENT STREAK</small><strong id="mStreak">0 days</strong><span>Keep the chain going</span></article>
     <article class="panel metric"><small>ACTIVE GOALS</small><strong id="mGoals">0</strong><span>One step at a time</span></article>
-    <article class="panel metric"><small>FOCUS THIS WEEK</small><strong id="mFocus">0m</strong><span>Time well spent</span></article>
+
   </div>
   <div class="columns">
     <article class="panel"><div class="panel-title"><div><p class="eyebrow">SHOW UP FOR YOURSELF</p><h2>Today's habits</h2></div><button class="link" data-page="habits">View all →</button></div><div id="homeHabits"></div></article>
@@ -52,12 +52,6 @@
   <div id="goalList" class="stack"></div>
 </section>
 
-<section class="page" id="page-focus">
-  <div class="heading"><div><p class="eyebrow">PROTECT YOUR ATTENTION</p><h1>Focus mode</h1><p class="muted">One thing at a time. Give it your full attention.</p></div></div>
-  <div class="focus-wrap"><div class="panel focus-card"><div class="tabs"><button class="focus-mode active" data-min="25">Focus</button><button class="focus-mode" data-min="5">Short break</button><button class="focus-mode" data-min="15">Long break</button></div><div class="timer"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="106" class="track"/><circle cx="120" cy="120" r="106" id="timerRing" class="ring"/></svg><div><strong id="timer">25:00</strong><small id="timerLabel">READY WHEN YOU ARE</small></div></div><input id="focusTask" placeholder="What are you focusing on?"><div class="timer-actions"><button class="secondary" id="resetTimer">Reset</button><button class="primary" id="startTimer">Start focus</button></div><p class="muted tiny">Completed sessions are saved locally.</p></div></div>
-  <article class="panel"><div class="panel-title"><h2>Recent sessions</h2><span class="muted tiny" id="focusTotal">0 minutes total</span></div><div id="sessions"></div></article>
-</section>
-
 <section class="page" id="page-journal">
   <div class="heading"><div><p class="eyebrow">MAKE TIME TO REFLECT</p><h1>Your journal</h1><p class="muted">A few honest words can bring clarity to your day.</p></div></div>
   <div class="columns journal-columns"><article class="panel"><div class="panel-title"><h2>Today's reflection</h2><span class="date-pill" id="journalDate"></span></div><label>How are you feeling?</label><div class="moods" id="moods"><button data-mood="Great">😁<small>Great</small></button><button data-mood="Good">🙂<small>Good</small></button><button data-mood="Okay">😐<small>Okay</small></button><button data-mood="Low">😕<small>Low</small></button><button data-mood="Rough">😔<small>Rough</small></button></div><label for="wins">What went well today?</label><textarea id="wins" rows="3" placeholder="Celebrate even the little wins…"></textarea><label for="thoughts">What's on your mind?</label><textarea id="thoughts" rows="5" placeholder="Write freely. This space is yours…"></textarea><label for="gratitude">What are you grateful for?</label><textarea id="gratitude" rows="2" placeholder="One thing I'm grateful for…"></textarea><button class="primary full" id="saveJournal">Save reflection</button><p class="success" id="journalStatus"></p></article><article class="panel"><h2>Past entries</h2><div id="journalHistory"></div></article></div>
@@ -72,12 +66,12 @@
 
 <section class="page" id="page-settings">
   <div class="heading"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h1>Backup & settings</h1><p class="muted">Your Daylight data is stored in this browser on this device.</p></div></div>
-  <article class="panel settings-panel"><h2>Local data</h2><p class="muted">Daylight does not send your habits, goals, journal or focus sessions to a server. Browser storage is not encrypted by this app and may be removed if you clear website data. Export backups regularly.</p><button class="primary" id="export">Export backup (.json)</button><label class="file-button">Restore backup<input id="import" type="file" accept="application/json,.json"></label><hr><h2>Danger zone</h2><button class="danger" id="clear">Delete all Daylight data</button></article>
+  <article class="panel settings-panel"><h2>Personalise your background</h2><p class="muted">Choose a photo or artwork to use as your app background. It stays on this device.</p><label class="file-button">Choose background image<input id="backgroundUpload" type="file" accept="image/*"></label><button class="secondary" id="clearBackground" type="button">Remove background</button><hr><h2>Local data</h2><p class="muted">Daylight does not send your habits, goals, journal or focus sessions to a server. Browser storage is not encrypted by this app and may be removed if you clear website data. Export backups regularly.</p><button class="primary" id="export">Export backup (.json)</button><label class="file-button">Restore backup<input id="import" type="file" accept="application/json,.json"></label><hr><h2>Danger zone</h2><button class="danger" id="clear">Delete all Daylight data</button></article>
 </section>
 <footer>DAYLIGHT 2.0 · YOUR JOURNEY, YOUR PACE <span>● Saved locally on this device</span></footer>
 </main></div>
 
-<dialog id="habitDialog" class="modal"><form id="habitForm"><button type="button" class="close" data-close="habitDialog">×</button><p class="eyebrow">BUILD A ROUTINE</p><h2 id="habitModalTitle">Create a habit</h2><input type="hidden" id="habitId"><label>Habit name</label><input id="habitName" required maxlength="70" placeholder="e.g. Read for 20 minutes"><label>Category</label><select id="habitCategory"><option>Health</option><option>Fitness</option><option>Mindset</option><option>Productivity</option><option>Personal</option><option>Learning</option></select><label>Schedule</label><select id="habitSchedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select><label>XP per completion</label><input id="habitXP" type="number" min="1" max="100" value="15"><label>Why does this matter? <small>Optional</small></label><textarea id="habitNote" rows="2"></textarea><button class="primary full" type="submit">Save habit</button></form></dialog>
+<dialog id="habitDialog" class="modal"><form id="habitForm"><button type="button" class="close" data-close="habitDialog">×</button><p class="eyebrow">BUILD A ROUTINE</p><h2 id="habitModalTitle">Create a habit</h2><input type="hidden" id="habitId"><label>Habit name</label><input id="habitName" required maxlength="70" placeholder="e.g. Read for 20 minutes"><label>Category</label><select id="habitCategory"><option>Health</option><option>Fitness</option><option>Mindset</option><option>Productivity</option><option>Personal</option><option>Learning</option></select><label>Schedule</label><select id="habitSchedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select><label>Reminder time <small>Optional · your iPhone local time</small></label><input id="habitTime" type="time"><p class="muted tiny">Reminder alerts can appear while Daylight is open. iOS does not reliably allow this website to schedule an offline alert while the app is closed.</p><label>XP per completion</label><input id="habitXP" type="number" min="1" max="100" value="15"><label>Why does this matter? <small>Optional</small></label><textarea id="habitNote" rows="2"></textarea><button class="primary full" type="submit">Save habit</button></form></dialog>
 <dialog id="goalDialog" class="modal"><form id="goalForm"><button type="button" class="close" data-close="goalDialog">×</button><p class="eyebrow">SET YOUR DIRECTION</p><h2 id="goalModalTitle">Create a goal</h2><input type="hidden" id="goalId"><label>Goal</label><input id="goalName" required maxlength="100" placeholder="e.g. Run a 10K"><label>Category</label><select id="goalCategory"><option>Personal</option><option>Health</option><option>Fitness</option><option>Learning</option><option>Career</option><option>Finance</option></select><label>Target date</label><input id="goalDeadline" type="date"><label>Milestones <small>One per line</small></label><textarea id="goalMilestones" rows="4" placeholder="Research a plan&#10;Complete first milestone"></textarea><button class="primary full" type="submit">Save goal</button></form></dialog>
 <script src="./app.js" defer></script>
 </body></html>
